@@ -7,152 +7,372 @@
     <title>Shift Shaft Studios x TungstenInteractive</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: black;
-            color: white;
-            font-family: Arial, sans-serif;
             margin: 0;
-            padding: 40px 20px;
+            background: #080808;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 25px 6%;
+            border-bottom: 1px solid #252525;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .hero {
+            padding: 140px 6%;
             text-align: center;
         }
 
-        a {
-            color: white;
+        .hero h1 {
+            font-size: clamp(36px, 7vw, 90px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin: 0;
         }
 
-        h1 {
-            font-size: 32px;
+        .hero p {
+            color: #999;
+            font-size: 17px;
+            margin: 30px 0;
         }
 
-        h2 {
-            font-size: 24px;
+        .button {
+            display: inline-block;
+            background: white;
+            color: black;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
         }
 
-        p {
-            font-size: 16px;
+        .section-title {
+            padding: 40px 6%;
+            border-top: 1px solid #252525;
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: #999;
+        }
+
+        .game {
+            padding: 100px 6%;
+            border-bottom: 1px solid #252525;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .clunko {
+            background-color: #111;
+            background-image: url("clunko.png");
+        }
+
+        .bedbreak {
+            background-color: #080808;
+            background-image: url("bedbreak.png");
+        }
+
+        .game h2 {
+            font-size: clamp(55px, 10vw, 120px);
+            text-transform: uppercase;
+            margin: 10px 0 25px;
+            letter-spacing: -3px;
+        }
+
+        .game p {
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .community {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .community h2 {
+            font-size: clamp(35px, 6vw, 65px);
+            margin: 0 0 20px;
+            text-transform: uppercase;
+        }
+
+        .community p {
+            color: #999;
+            margin-bottom: 30px;
         }
 
         footer {
-            margin-top: 60px;
-            font-size: 14px;
+            padding: 50px 6%;
+            border-top: 1px solid #252525;
+            color: #888;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            margin-right: 20px;
         }
 
         #privacy {
             display: none;
-            max-width: 800px;
+            max-width: 850px;
             margin: auto;
-            text-align: left;
-            line-height: 1.6;
+            padding: 60px 25px;
+            line-height: 1.8;
+        }
+
+        #privacy a {
+            color: white;
         }
 
         #privacy:target {
             display: block;
         }
 
-        #privacy:target ~ #home {
+        #privacy:target ~ #website {
             display: none;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 100px 20px;
+            }
+
+            .game {
+                padding: 60px 20px;
+                min-height: 350px;
+            }
+
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div id="privacy">
+    <!-- PRIVACY POLICY -->
 
-        <a href="#home">Back to Home</a>
+    <section id="privacy">
+
+        <a href="#home">← Back to website</a>
 
         <h1>Bed Break Privacy Policy</h1>
 
-        <p>This privacy policy is a draft pending confirmation
-        of Bed Break's data collection practices.</p>
+        <p>Draft privacy policy — pending confirmation.</p>
 
-        <h2>Information We Collect</h2>
+        <h2>1. Introduction</h2>
 
-        <p>Depending on the features used in Bed Break,
-        information may include account identifiers,
-        usernames, gameplay information, voice communications
-        and technical information.</p>
+        <p>
+            This Privacy Policy describes how personal information
+            may be handled in connection with Bed Break.
+        </p>
 
-        <h2>How We Use Your Information</h2>
+        <h2>2. Information We Collect</h2>
 
-        <p>Information may be used to provide multiplayer
-        services, maintain game functionality, improve
-        the game and enforce community guidelines.</p>
+        <p>
+            Depending on the game's features, information may
+            include account identifiers, usernames, gameplay
+            information, device information and voice communications.
+        </p>
 
-        <h2>Third-Party Services</h2>
+        <h2>3. How We Use Information</h2>
 
-        <p>Bed Break may use third-party services to provide
-        online functionality. The services used and their
-        privacy policies will be confirmed before release.</p>
+        <p>
+            Information may be used to operate multiplayer services,
+            maintain game functionality, investigate player reports,
+            provide support and improve the player experience.
+        </p>
 
-        <h2>Data Retention</h2>
+        <h2>4. Third-Party Services</h2>
 
-        <p>Personal information should only be retained
-        for as long as necessary for its intended purpose.</p>
+        <p>
+            Bed Break may use third-party services for online
+            functionality. The providers and their data practices
+            must be confirmed before this policy is published.
+        </p>
 
-        <h2>Children's Privacy</h2>
+        <h2>5. Data Retention</h2>
 
-        <p>The minimum age requirement for Bed Break
-        is yet to be confirmed.</p>
+        <p>
+            Personal information should only be retained for as
+            long as necessary for its intended purpose.
+        </p>
 
-        <h2>Your Rights</h2>
+        <h2>6. Children's Privacy</h2>
 
-        <p>Depending on applicable laws, you may have
-        the right to access, correct or request deletion
-        of your personal information.</p>
+        <p>
+            The minimum age requirement for Bed Break is
+            pending confirmation.
+        </p>
 
-        <h2>Changes to This Privacy Policy</h2>
+        <h2>7. Your Rights and Data Deletion</h2>
 
-        <p>This privacy policy may be updated to reflect
-        changes to Bed Break and its services.</p>
+        <p>
+            Depending on applicable laws, players may have the
+            right to access, correct or request deletion of
+            their personal information.
+        </p>
 
-        <h2>Contact Us</h2>
+        <h2>8. Changes to This Policy</h2>
+
+        <p>
+            This Privacy Policy may be updated to reflect
+            changes to Bed Break and its services.
+        </p>
+
+        <h2>9. Contact Us</h2>
 
         <p>Privacy email: To be confirmed.</p>
 
-        <p>For general enquiries, join our
-            <a href="https://discord.gg/jUYjhwMdb6">
-                Discord server
-            </a>.
+        <p>
+            For general enquiries, join our
+            <a href="https://discord.gg/jUYjhwMdb6">Discord server</a>.
         </p>
 
-        <a href="#home">Back to Home</a>
+    </section>
 
-    </div>
+    <!-- MAIN WEBSITE -->
 
-    <div id="home">
+    <div id="website">
 
-        <h1>Shift Shaft Studios x TungstenInteractive</h1>
+        <nav>
 
-        <br>
-
-        <h2>Our Games</h2>
-
-        <p>
-            <a href="https://www.clunkovr.com/">Clunko</a>
-        </p>
-
-        <p>Bed Break</p>
-
-        <br>
-
-        <h2>Community</h2>
-
-        <p>
-            <a href="https://discord.gg/jUYjhwMdb6">
-                Join our Discord
+            <a class="brand" href="#home">
+                SHIFT SHAFT × TUNGSTEN
             </a>
-        </p>
+
+            <div class="links">
+                <a href="#home">Home</a>
+                <a href="#games">Games</a>
+                <a href="https://discord.gg/jUYjhwMdb6">Discord</a>
+                <a href="#privacy">Privacy Policy</a>
+            </div>
+
+        </nav>
+
+        <!-- HERO -->
+
+        <header class="hero" id="home">
+
+            <h1>
+                Shift Shaft Studios
+                <br>
+                ×
+                <br>
+                TungstenInteractive
+            </h1>
+
+            <p>Independent Game Development</p>
+
+            <a class="button" href="#games">
+                EXPLORE OUR GAMES
+            </a>
+
+        </header>
+
+        <!-- GAMES -->
+
+        <div class="section-title" id="games">
+            OUR GAMES
+        </div>
+
+        <section class="game clunko">
+
+            <p>Our Games / 01</p>
+
+            <h2>Clunko</h2>
+
+            <a class="button" href="https://www.clunkovr.com/">
+                VISIT WEBSITE
+            </a>
+
+        </section>
+
+        <section class="game bedbreak">
+
+            <p>Our Games / 02</p>
+
+            <h2>Bed Break</h2>
+
+            <a class="button" href="https://discord.gg/jUYjhwMdb6">
+                LEARN MORE
+            </a>
+
+        </section>
+
+        <!-- COMMUNITY -->
+
+        <section class="community">
+
+            <h2>Join the Community.</h2>
+
+            <p>
+                Stay updated with our games, announcements
+                and development.
+            </p>
+
+            <a class="button" href="https://discord.gg/jUYjhwMdb6">
+                JOIN OUR DISCORD
+            </a>
+
+        </section>
+
+        <!-- FOOTER -->
 
         <footer>
 
-            <p>
-                <a href="#privacy">Bed Break Privacy Policy</a>
-            </p>
+            <strong>
+                Shift Shaft Studios × TungstenInteractive
+            </strong>
 
-            <p>
-                © 2026 Shift Shaft Studios x TungstenInteractive
-            </p>
+            <br><br>
+
+            <a href="#home">Home</a>
+            <a href="#games">Our Games</a>
+            <a href="#privacy">Bed Break Privacy Policy</a>
+            <a href="https://discord.gg/jUYjhwMdb6">Discord</a>
+
+            <br><br>
+
+            © 2026 Shift Shaft Studios & TungstenInteractive.
+            All rights reserved.
 
         </footer>
 
