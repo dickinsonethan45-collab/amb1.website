@@ -17,7 +17,7 @@
             margin: 0;
             background: #0b0b0d;
             color: white;
-            font-family: 'Anton', Impact, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
         /* Navigation */
@@ -42,6 +42,7 @@
         nav a {
             color: white;
             text-decoration: none;
+            font-family: 'Anton', Impact, sans-serif;
             font-size: 15px;
         }
 
@@ -54,11 +55,12 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 90px 20px;
+            padding: 100px 20px;
         }
 
         .hero h1 {
-            font-size: clamp(65px, 15vw, 220px);
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: clamp(45px, 15vw, 220px);
             font-weight: 400;
             line-height: 1;
             margin: 0;
@@ -66,18 +68,17 @@
 
         .subtitle {
             color: #aaaaaa;
-            font-size: 14px;
+            font-size: 13px;
             letter-spacing: 3px;
             margin: 25px 0 15px;
         }
 
         .description {
             color: #dddddd;
-            font-size: 20px;
+            font-size: 18px;
             margin: 0 0 30px;
+            line-height: 1.5;
         }
-
-        /* Discord Button */
 
         .discord-button {
             display: inline-block;
@@ -86,26 +87,73 @@
             padding: 14px 32px;
             border-radius: 50px;
             text-decoration: none;
+            font-family: 'Anton', Impact, sans-serif;
             font-size: 17px;
         }
 
         .studios {
-            color: #888888;
-            font-size: 13px;
+            color: #999999;
+            font-size: 12px;
             margin-top: 25px;
+        }
+
+        /* Privacy Policy */
+
+        .privacy {
+            display: none;
+            max-width: 850px;
+            margin: auto;
+            padding: 110px 25px 60px;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #dddddd;
+        }
+
+        .privacy h1 {
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: 42px;
+            font-weight: 400;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .privacy h2 {
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: 25px;
+            font-weight: 400;
+            color: white;
+            margin-top: 35px;
+        }
+
+        .privacy h3 {
+            color: white;
+            font-size: 19px;
+        }
+
+        .privacy a {
+            color: #ff5555;
+            overflow-wrap: anywhere;
+        }
+
+        .privacy li {
+            margin-bottom: 10px;
+        }
+
+        .privacy:target {
+            display: block;
+        }
+
+        .privacy:target ~ .hero {
+            display: none;
         }
 
         /* Footer */
 
         footer {
-            position: absolute;
-            bottom: 20px;
-            left: 0;
-            width: 100%;
             text-align: center;
-            color: #666666;
+            color: #888888;
             font-size: 12px;
-            padding: 0 15px;
+            padding: 25px 15px;
         }
 
         /* Mobile Support */
@@ -121,21 +169,20 @@
             }
 
             .subtitle {
-                font-size: 11px;
+                font-size: 10px;
                 letter-spacing: 2px;
             }
 
             .description {
-                font-size: 16px;
+                font-size: 15px;
             }
 
             .studios {
                 font-size: 11px;
             }
 
-            footer {
-                position: static;
-                padding: 20px;
+            .privacy h1 {
+                font-size: 32px;
             }
         }
     </style>
@@ -146,16 +193,436 @@
     <!-- Navigation -->
 
     <nav>
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
 
         <a href="https://discord.gg/jUYjhwMdb6">
             Discord
         </a>
 
-        <a href="privacy.html">
+        <a href="/#privacy-policy">
             Privacy Policy
         </a>
     </nav>
+
+
+    <!-- Privacy Policy -->
+
+    <article class="privacy" id="privacy-policy">
+
+        <h1>Bed Break Privacy Policy</h1>
+
+        <p><strong>Last Updated:</strong> December 18, 2026</p>
+
+        <p>
+            Shift Shaft Studios x TungstenInteractive
+            ("we", "us" or "our") respects your privacy.
+            This Privacy Policy explains how we collect,
+            use and protect information when you play
+            Bed Break (the "Game") or contact us.
+        </p>
+
+
+        <h2>1. Who We Are</h2>
+
+        <p>
+            Shift Shaft Studios x TungstenInteractive is a
+            game development collaboration based in the
+            United Kingdom. The Game is operated by
+            developers who share responsibility for how
+            your personal information is handled.
+        </p>
+
+        <p>
+            If you have any questions about your privacy,
+            contact us at
+            <a href="mailto:tungsteninteractivevr@gmail.com">
+                tungsteninteractivevr@gmail.com
+            </a>.
+        </p>
+
+
+        <h2>2. Information We Collect</h2>
+
+        <p>
+            When you use Bed Break, we and the services
+            we use may process the following information:
+        </p>
+
+        <ul>
+            <li>
+                <strong>Account Information:</strong>
+                Your Meta Horizon username, user ID and
+                account verification information used to
+                identify you and connect you to multiplayer
+                sessions.
+            </li>
+
+            <li>
+                <strong>Multiplayer Information:</strong>
+                Player identifiers, connection details,
+                gameplay activity and information needed
+                for multiplayer communication.
+            </li>
+
+            <li>
+                <strong>Voice Chat:</strong>
+                Microphone audio transmitted to players
+                during voice chat. We do not maintain
+                recordings of voice conversations.
+            </li>
+
+            <li>
+                <strong>Security Information:</strong>
+                Device verification information used to
+                help prevent cheating, unauthorised
+                modifications and misuse.
+            </li>
+
+            <li>
+                <strong>Technical Information:</strong>
+                Device information, diagnostic reports
+                and technical data processed by services
+                such as Unity, Epic Online Services and LIV.
+            </li>
+
+            <li>
+                <strong>Contact Information:</strong>
+                Your email address and any information
+                you provide when contacting us.
+            </li>
+
+            <li>
+                <strong>Player Reports:</strong>
+                Information submitted through Meta's
+                User Reporting Service, which may include
+                player identifiers, report reasons,
+                descriptions and other details provided
+                in a report.
+            </li>
+        </ul>
+
+        <p>
+            Bed Break also supports gameplay recording
+            and streaming through LIV. Recordings may
+            include player usernames, gameplay and voice
+            communications. Other players may independently
+            stream their sessions.
+        </p>
+
+
+        <h2>3. How We Use Your Information</h2>
+
+        <p>We use information to:</p>
+
+        <ul>
+            <li>Provide multiplayer gameplay and online features.</li>
+            <li>Identify players and establish connections.</li>
+            <li>Maintain the security and reliability of the Game.</li>
+            <li>Prevent cheating, abuse and unauthorised activity.</li>
+            <li>Investigate player reports and enforce our community rules.</li>
+            <li>Diagnose technical problems.</li>
+            <li>Respond to support enquiries and privacy requests.</li>
+            <li>Comply with legal obligations.</li>
+        </ul>
+
+        <p>
+            Where UK data protection law applies, we rely
+            on performance of a contract to provide the
+            Game, legitimate interests to protect and
+            maintain our services, and legal obligations
+            where required. We seek consent where the law
+            requires it.
+        </p>
+
+        <p>
+            We do not sell your information or use Meta
+            Horizon user data for personalised advertising.
+        </p>
+
+
+        <h2>4. Sharing Your Information</h2>
+
+        <p>
+            We use third-party services to operate and
+            support Bed Break. These include:
+        </p>
+
+        <ul>
+            <li>
+                <strong>Meta:</strong>
+                Account identification, platform services,
+                device verification and user reporting.
+                <a href="https://www.meta.com/legal/privacy-policy/">
+                    Privacy Policy
+                </a>
+            </li>
+
+            <li>
+                <strong>Epic Online Services:</strong>
+                Player authentication, multiplayer sessions
+                and network connectivity.
+                <a href="https://legal.epicgames.com/epicgames/privacy-policy?lang=en-US">
+                    Privacy Policy
+                </a>
+            </li>
+
+            <li>
+                <strong>LIV:</strong>
+                Gameplay recording, streaming and related
+                functionality.
+                <a href="https://www.liv.tv/legal/privacy-policy">
+                    Privacy Policy
+                </a>
+            </li>
+
+            <li>
+                <strong>Unity:</strong>
+                Game engine diagnostics and technical
+                information.
+                <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">
+                    Privacy Policy
+                </a>
+            </li>
+
+            <li>
+                <strong>Google:</strong>
+                Email communication and support enquiries.
+                <a href="https://policies.google.com/privacy">
+                    Privacy Policy
+                </a>
+            </li>
+        </ul>
+
+        <p>
+            During multiplayer sessions, your username,
+            player identifiers, gameplay activity and
+            voice communications may be shared with
+            connected players and the session host.
+        </p>
+
+        <p>
+            We may also disclose information when legally
+            required or necessary to protect our rights
+            and services.
+        </p>
+
+
+        <h2>5. Player Reporting and Moderation</h2>
+
+        <p>
+            Bed Break uses <strong>Meta's User Reporting
+            Service</strong> to allow players to report
+            behaviour, harassment, cheating or other
+            violations of community guidelines.
+        </p>
+
+        <p>
+            Players can submit reports through the Meta
+            Quest system menu by selecting
+            <strong>Report Abuse</strong> while playing
+            Bed Break.
+        </p>
+
+        <p>
+            Reports are delivered to Shift Shaft Studios
+            x TungstenInteractive through Meta's reporting
+            service. We may review submitted information
+            to investigate incidents, enforce our community
+            rules and take action where necessary.
+        </p>
+
+        <p>
+            Report information is retained only for as
+            long as reasonably necessary to handle
+            moderation matters, related disputes or
+            applicable legal obligations.
+        </p>
+
+        <p>
+            For information about Meta's handling of
+            reports, please refer to
+            <a href="https://www.meta.com/legal/privacy-policy/">
+                Meta's Privacy Policy
+            </a>.
+        </p>
+
+
+        <h2>6. Data Storage and Security</h2>
+
+        <p>
+            We keep information only for as long as
+            necessary to provide our services or meet
+            applicable legal requirements.
+        </p>
+
+        <p>
+            Live gameplay and voice information is
+            processed during multiplayer sessions rather
+            than kept as a permanent archive by us.
+            Some temporary session information may be
+            stored on players' devices.
+        </p>
+
+        <p>
+            Recordings and screenshots remain on the
+            device or service where they are saved until
+            deleted by the person controlling them.
+        </p>
+
+        <p>
+            Support correspondence and moderation reports
+            are retained as reasonably necessary for
+            their respective purposes. Third-party
+            providers may retain information according
+            to their policies.
+        </p>
+
+        <p>
+            We take measures to protect information under
+            our control and restrict access to authorised
+            developers. However, no online service can
+            guarantee complete security.
+        </p>
+
+        <p>
+            Some of our service providers operate
+            internationally and may process information
+            outside the United Kingdom. You can contact
+            us for information about applicable
+            international data transfers and safeguards.
+        </p>
+
+
+        <h2>7. Children's Privacy</h2>
+
+        <p>
+            Bed Break is intended for players aged
+            <strong>13 and older</strong> and is not
+            directed towards children under 13.
+        </p>
+
+        <p>
+            We do not knowingly collect information
+            from children under 13. If you believe a
+            child below this age has provided information
+            to us, please contact us so we can investigate
+            and take appropriate action.
+        </p>
+
+        <p>
+            We aim to protect players' information in
+            accordance with applicable privacy laws.
+        </p>
+
+
+        <h2>8. Your Privacy Rights</h2>
+
+        <p>
+            Depending on applicable law, you may have
+            the right to access, correct, delete, restrict
+            or object to the processing of your personal
+            information. You may also have rights to data
+            portability and to withdraw consent where
+            processing relies on consent.
+        </p>
+
+        <p>
+            To exercise these rights, contact
+            <a href="mailto:tungsteninteractivevr@gmail.com">
+                tungsteninteractivevr@gmail.com
+            </a>.
+        </p>
+
+        <h3>Data Deletion</h3>
+
+        <p>
+            You can request the deletion of information
+            associated with you by emailing
+            <a href="mailto:tungsteninteractivevr@gmail.com?subject=Bed%20Break%20Data%20Deletion%20Request">
+                tungsteninteractivevr@gmail.com
+            </a>
+            with the subject
+            <strong>"Bed Break Data Deletion Request"</strong>.
+        </p>
+
+        <p>
+            Please include your in-game username or
+            sufficient information to identify your
+            records. We may request identity verification
+            before processing your request.
+        </p>
+
+        <p>
+            We will delete personal information under
+            our control in accordance with applicable
+            law. Certain information may need to be
+            retained for legal or other permitted reasons.
+            Information independently held by third-party
+            services may be subject to their deletion
+            procedures.
+        </p>
+
+        <p>
+            We generally respond to requests covered by
+            UK GDPR within one calendar month, subject
+            to permitted extensions.
+        </p>
+
+        <p>
+            If you have concerns about how your information
+            is handled, you may also contact the UK's
+            <a href="https://ico.org.uk/">
+                Information Commissioner's Office
+            </a>.
+        </p>
+
+
+        <h2>9. Changes to This Policy</h2>
+
+        <p>
+            We may update this Privacy Policy to reflect
+            changes to our Game, services or legal
+            requirements. When changes are made, we will
+            update the date at the top of this page and
+            provide additional notice where required.
+        </p>
+
+
+        <h2>10. Contact Us</h2>
+
+        <p>
+            <strong>
+                Shift Shaft Studios x TungstenInteractive
+            </strong>
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:tungsteninteractivevr@gmail.com">
+                tungsteninteractivevr@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>Website:</strong>
+            <a href="https://amblock.online/">
+                amblock.online
+            </a>
+        </p>
+
+        <p>
+            <strong>Discord:</strong>
+            <a href="https://discord.gg/jUYjhwMdb6">
+                Bed Break Discord
+            </a>
+        </p>
+
+        <p>
+            <strong>Location:</strong> United Kingdom
+        </p>
+
+    </article>
+
 
     <!-- Homepage -->
 
@@ -168,7 +635,8 @@
         </p>
 
         <p class="description">
-            Protect your bed. Break theirs. Be the last team standing.
+            Protect your bed. Break theirs.
+            Be the last team standing.
         </p>
 
         <a class="discord-button"
@@ -182,12 +650,40 @@
 
     </main>
 
+
     <!-- Footer -->
 
     <footer>
         © 2026 Shift Shaft Studios &amp; TungstenInteractive.
         All rights reserved.
     </footer>
+
+
+    <!-- Page Titles and Clean URL -->
+
+    <script>
+        if (window.location.pathname === "/index.html") {
+            history.replaceState(
+                null,
+                "",
+                "/" + window.location.search + window.location.hash
+            );
+        }
+
+        function updatePage() {
+            if (window.location.hash === "#privacy-policy") {
+                document.title = "Privacy Policy | Bed Break";
+            } else {
+                document.title = "Home | Bed Break";
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener("hashchange", updatePage);
+
+        updatePage();
+    </script>
 
 </body>
 </html>
