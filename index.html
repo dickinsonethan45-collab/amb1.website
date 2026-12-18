@@ -24,37 +24,25 @@
 
         nav {
             position: fixed;
-            top: 12px;
+            top: 15px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             align-items: center;
-            gap: 25px;
+            justify-content: center;
+            gap: 30px;
             background: #191919;
             border: 1px solid #333333;
             border-radius: 50px;
-            padding: 8px 18px;
+            padding: 14px 28px;
             white-space: nowrap;
             z-index: 10;
         }
 
         nav a {
-            color: #dddddd;
+            color: white;
             text-decoration: none;
-            font-size: 13px;
-            letter-spacing: 0.5px;
-        }
-
-        .nav-logo {
-            font-size: 17px;
-            color: white;
-        }
-
-        .nav-button {
-            background: #d71919;
-            color: white;
-            padding: 9px 20px;
-            border-radius: 30px;
+            font-size: 15px;
         }
 
         /* Homepage */
@@ -63,102 +51,91 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             text-align: center;
-            padding: 100px 20px 60px;
+            padding: 90px 20px;
         }
 
-        .banner {
-            width: 100%;
-            max-width: 1100px;
-            height: auto;
-            display: block;
+        .hero h1 {
+            font-size: clamp(65px, 15vw, 220px);
+            font-weight: 400;
+            line-height: 1;
+            margin: 0;
         }
 
         .subtitle {
-            font-size: 12px;
-            letter-spacing: 4px;
             color: #aaaaaa;
-            margin: 30px 0 15px;
-            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin: 25px 0 15px;
         }
 
         .description {
-            font-size: 18px;
-            letter-spacing: 1px;
             color: #dddddd;
-            margin: 0 0 25px;
+            font-size: 20px;
+            margin: 0 0 30px;
         }
 
-        .buttons {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
+        /* Discord Button */
 
-        .primary-button {
+        .discord-button {
+            display: inline-block;
             background: #d71919;
             color: white;
-            padding: 14px 30px;
+            padding: 14px 32px;
             border-radius: 50px;
-            font-size: 16px;
-            letter-spacing: 1px;
             text-decoration: none;
+            font-size: 17px;
         }
 
         .studios {
             color: #888888;
-            font-size: 12px;
-            letter-spacing: 1px;
+            font-size: 13px;
             margin-top: 25px;
         }
 
         /* Footer */
 
         footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
             text-align: center;
-            padding: 25px;
+            color: #666666;
             font-size: 12px;
-            letter-spacing: 1px;
-            color: #777777;
-        }
-
-        footer a {
-            color: #aaaaaa;
-            text-decoration: none;
-            margin: 0 10px;
+            padding: 0 15px;
         }
 
         /* Mobile Support */
 
         @media (max-width: 600px) {
             nav {
-                gap: 15px;
-                padding: 8px 12px;
+                gap: 22px;
+                padding: 12px 22px;
             }
 
             nav a {
-                font-size: 11px;
-            }
-
-            .nav-logo {
-                font-size: 14px;
+                font-size: 13px;
             }
 
             .subtitle {
-                font-size: 10px;
+                font-size: 11px;
                 letter-spacing: 2px;
             }
 
             .description {
-                font-size: 15px;
+                font-size: 16px;
             }
 
-            .hero {
-                padding: 100px 15px 50px;
+            .studios {
+                font-size: 11px;
+            }
+
+            footer {
+                position: static;
+                padding: 20px;
             }
         }
     </style>
@@ -169,50 +146,35 @@
     <!-- Navigation -->
 
     <nav>
-
-        <a class="nav-logo" href="#">
-            BED BREAK
-        </a>
-
-        <a href="#">
-            HOME
-        </a>
+        <a href="index.html">Home</a>
 
         <a href="https://discord.gg/jUYjhwMdb6">
-            DISCORD
+            Discord
         </a>
 
-        <a class="nav-button"
-           href="https://discord.gg/jUYjhwMdb6">
-            JOIN
+        <a href="privacy.html">
+            Privacy Policy
         </a>
-
     </nav>
 
     <!-- Homepage -->
 
     <main class="hero">
 
-        <img class="banner"
-             src="bedbreak.png"
-             alt="Bed Break VR">
+        <h1>BED BREAK</h1>
 
         <p class="subtitle">
             MULTIPLAYER VR · BEDWARS INSPIRED
         </p>
 
         <p class="description">
-            PROTECT YOUR BED. BREAK THEIRS. BE THE LAST TEAM STANDING.
+            Protect your bed. Break theirs. Be the last team standing.
         </p>
 
-        <div class="buttons">
-
-            <a class="primary-button"
-               href="https://discord.gg/jUYjhwMdb6">
-                JOIN THE DISCORD
-            </a>
-
-        </div>
+        <a class="discord-button"
+           href="https://discord.gg/jUYjhwMdb6">
+            Join the Discord
+        </a>
 
         <p class="studios">
             SHIFT SHAFT STUDIOS × TUNGSTENINTERACTIVE
@@ -223,17 +185,8 @@
     <!-- Footer -->
 
     <footer>
-
-        <a href="#">HOME</a>
-
-        <a href="https://discord.gg/jUYjhwMdb6">
-            DISCORD
-        </a>
-
-        <p>
-            © 2026 SHIFT SHAFT STUDIOS & TUNGSTENINTERACTIVE
-        </p>
-
+        © 2026 Shift Shaft Studios &amp; TungstenInteractive.
+        All rights reserved.
     </footer>
 
 </body>
