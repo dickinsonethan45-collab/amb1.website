@@ -1,1034 +1,479 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="amblock-live-endpoint" content="wss://amblock-live.amblock-online-live.workers.dev/live">
-<title>Home | AMBLOCK</title>
-<link rel="stylesheet" href="live.css?v=7">
-<script src="live.js?v=7" defer></script>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #000;
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-header {
-    border-bottom: 1px solid #292a2d;
-}
-
-.navbar {
-    max-width: 1400px;
-    margin: auto;
-    padding: 18px 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: 900;
-    color: white;
-    text-decoration: none;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-nav button {
-    background: none;
-    border: none;
-    color: #a6aab2;
-    font-size: 14px;
-    padding: 12px 15px;
-    border-radius: 4px;
-    transition: background .2s, color .2s;
-}
-
-nav button:hover,
-nav button.active {
-    background: #252629;
-    color: white;
-}
-
-.store-button {
-    background: #e2e2e5;
-    color: black;
-    text-decoration: none;
-    padding: 12px 18px;
-    border-radius: 4px;
-}
-
-main {
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 40px 25px 80px;
-    flex: 1;
-}
-
-main.wide {
-    max-width: 1500px;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-h1 {
-    font-size: 44px;
-    margin: 0 0 34px;
-    letter-spacing: -1px;
-}
-
-h2 {
-    font-size: 24px;
-    margin: 40px 0 23px;
-}
-
-p {
-    color: #aeb3bd;
-    line-height: 1.7;
-}
-
-.work-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.work-card {
-    background: #191a1d;
-    border: 1px solid #323338;
-    border-radius: 5px;
-    overflow: hidden;
-}
-
-.image-container {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    width: 100%;
-    overflow: hidden;
-    background: #17181a;
-}
-
-.image-container img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-.work-info {
-    padding: 15px;
-}
-
-.work-info strong {
-    display: block;
-    margin-bottom: 8px;
-}
-
-.work-info span {
-    font-size: 12px;
-    color: #9ca2af;
-}
-
-.coming-soon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #777b83;
-    font-size: 17px;
-}
-
-.coming-soon::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='135' height='85'%3E%3Ctext x='8' y='55' transform='rotate(-40 8 55)' fill='white' fill-opacity='.08' font-family='Arial' font-size='17' font-weight='700'%3EAMBLOCK%3C/text%3E%3C/svg%3E");
-}
-
-.pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.price-card {
-    position: relative;
-    overflow: hidden;
-    background: #191a1d;
-    border: 1px solid #414247;
-    border-radius: 6px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    min-height: 380px;
-    isolation: isolate;
-}
-
-.price-card.pro {
-    background: #201d17;
-    border-color: #977130;
-}
-
-/* Basic silver shine */
-
-.price-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 65%;
-    background: linear-gradient(
-        110deg,
-        transparent,
-        rgba(255, 255, 255, 0.09),
-        transparent
-    );
-    transform: translateX(-180%) skewX(-15deg);
-    transition: transform .85s ease-in-out;
-    pointer-events: none;
-    z-index: -1;
-}
-
-.price-card:hover::before {
-    transform: translateX(270%) skewX(-15deg);
-}
-
-/* Pro gold shine */
-
-.price-card.pro::before {
-    background: linear-gradient(
-        110deg,
-        transparent,
-        rgba(255, 207, 108, 0.16),
-        transparent
-    );
-}
-
-.price-card h3 {
-    font-size: 20px;
-    margin: 5px 0 20px;
-}
-
-.price {
-    font-size: 38px;
-    font-weight: bold;
-    margin-bottom: 25px;
-}
-
-.currency {
-    font-size: 12px;
-    font-weight: normal;
-    color: #a1a6b0;
-    margin-left: 5px;
-}
-
-.pro h3,
-.pro .price,
-.gold {
-    color: #f1c56e;
-}
-
-.features {
-    padding-left: 18px;
-    color: #bfc2ca;
-    line-height: 2.3;
-    margin: 10px 0 30px;
-}
-
-.order-button {
-    display: block;
-    background: #e2e2e5;
-    color: #111;
-    text-align: center;
-    text-decoration: none;
-    padding: 14px;
-    border-radius: 4px;
-    margin-top: auto;
-    transition: background .2s;
-}
-
-.order-button:hover {
-    background: #ffffff;
-}
-
-.pro .order-button {
-    background: #d5ac5b;
-}
-
-.pro .order-button:hover {
-    background: #efc776;
-}
-
-.note {
-    color: #a1a6b0;
-    font-size: 13px;
-    margin-top: 18px;
-}
-
-.order-section {
-    border-top: 1px solid #303136;
-    margin-top: 36px;
-    padding-top: 25px;
-}
-
-.order-section h2 {
-    margin-top: 0;
-}
-
-.visit-store {
-    display: inline-block;
-    background: #e2e2e5;
-    color: #111;
-    padding: 13px 22px;
-    border-radius: 4px;
-    text-decoration: none;
-}
-
-/* Basic vs Pro */
-
-.comparison-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px;
-    margin-top: 30px;
-}
-
-.comparison-group h2 {
-    margin: 0 0 18px;
-    font-size: 21px;
-}
-
-.comparison-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.comparison-card {
-    background: #191a1d;
-    border: 1px solid #38393d;
-    border-radius: 5px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-.comparison-card.pro {
-    background: #201d17;
-    border-color: #977130;
-}
-
-.comparison-heading {
-    padding: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.comparison-card.pro .comparison-heading {
-    color: #f1c56e;
-}
-
-.comparison-body {
-    padding: 17px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.comparison-body .features {
-    font-size: 13px;
-    margin: 0 0 25px;
-}
-
-.comparison-body .order-button {
-    font-size: 13px;
-}
-
-footer {
-    border-top: 1px solid #292a2d;
-    color: #858a95;
-    font-size: 12px;
-    padding: 28px 25px;
-}
-
-.footer-content {
-    max-width: 1400px;
-    margin: auto;
-    line-height: 1.8;
-}
-
-/* Mobile support */
-
-@media (max-width: 1050px) {
-    .comparison-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 700px) {
-    .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    nav button {
-        padding: 9px;
-        font-size: 12px;
-    }
-
-    .work-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .pricing-grid {
-        grid-template-columns: 1fr;
-    }
-
-    h1 {
-        font-size: 36px;
-    }
-
-    main {
-        padding: 30px 18px 60px;
-    }
-
-    .comparison-heading {
-        font-size: 14px;
-        padding: 12px;
-    }
-
-    .comparison-body {
-        padding: 12px;
-    }
-
-    .comparison-body .features {
-        font-size: 12px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>Shift Shaft Studios × TungstenInteractive</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: dark;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #080808;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        main {
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 32px 20px 90px;
+            position: relative;
+        }
+
+        .home {
+            text-align: center;
+            width: min(900px, 100%);
+        }
+
+        .eyebrow {
+            color: #aaaaaa;
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(30px, 6vw, 68px);
+            letter-spacing: -0.055em;
+            line-height: 1.05;
+            margin: 24px 0;
+        }
+
+        h1 span {
+            display: block;
+            color: #777777;
+            font-size: 0.55em;
+            margin: 12px;
+        }
+
+        h2 {
+            font-size: clamp(25px, 4vw, 40px);
+            letter-spacing: -0.04em;
+        }
+
+        .games {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 28px 0 36px;
+        }
+
+        .game {
+            border: 1px solid #333333;
+            border-radius: 12px;
+            padding: 24px 36px;
+            min-width: 220px;
+            text-decoration: none;
+            background: #101010;
+            transition: 0.2s;
+        }
+
+        .game:hover {
+            background: #202020;
+            border-color: #888888;
+            transform: translateY(-3px);
+        }
+
+        .game strong {
+            display: block;
+            font-size: 26px;
+        }
+
+        .game small {
+            display: block;
+            color: #aaaaaa;
+            margin-top: 10px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 7px;
+            background: white;
+            color: black;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            background: #cccccc;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 24px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #aaaaaa;
+            font-size: 14px;
+        }
+
+        footer a {
+            margin: 0 12px;
+        }
+
+        a:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 5px;
+        }
+
+        .policy {
+            max-width: 760px;
+            margin: auto;
+            padding: 48px 24px 80px;
+            line-height: 1.7;
+            color: #dddddd;
+        }
+
+        .policy h1 {
+            color: white;
+            font-size: 42px;
+        }
+
+        .policy h2 {
+            font-size: 23px;
+            color: white;
+            margin-top: 32px;
+        }
+
+        .policy a {
+            overflow-wrap: anywhere;
+        }
+
+        .policy[hidden],
+        main[hidden] {
+            display: none;
+        }
+
+        .note {
+            border: 1px solid #555555;
+            padding: 16px;
+            border-radius: 8px;
+            color: #cccccc;
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="navbar" data-live-anchor="navbar">
+    <!-- HOME PAGE -->
 
-        <div class="brand-group">
-            <a class="logo" onclick="showPage('home')">
-                AMBLOCK
-            </a>
-            <div id="live-controls" class="live-controls" hidden>
-                <span id="live-visits">— visitors</span>
-                <span id="live-online">— online</span>
-            </div>
-        </div>
+    <main id="home">
 
-        <nav>
+        <div class="home">
 
-            <button data-page="home" class="active"
-                onclick="showPage('home')">
-                Home
-            </button>
-
-            <button data-page="work"
-                onclick="showPage('work')">
-                Previous Work
-            </button>
-
-            <button data-page="pricing"
-                onclick="showPage('pricing')">
-                Pricing
-            </button>
-
-            <button data-page="compare"
-                onclick="showPage('compare')">
-                Basic vs Pro
-            </button>
-
-            <a class="store-button"
-                href="https://amblock.mysellauth.com/"
-                target="_blank" rel="noopener">
-                Store
-            </a>
-
-        </nav>
-    </div>
-</header>
-
-<main id="main">
-
-    <!-- HOME -->
-
-    <section id="home" class="page active">
-
-        <h1 data-live-anchor="home-title">AMBLOCK</h1>
-
-        <h2 data-live-anchor="work-title">Previous work</h2>
-
-        <div id="home-work" class="work-grid"></div>
-
-        <h2 data-live-anchor="pricing-title">Pricing</h2>
-
-        <div id="home-pricing" class="pricing-grid"></div>
-
-        <p class="note">
-            Prices are in USD. Each purchase includes
-            one custom Blender PFP.
-        </p>
-
-        <div class="order-section">
-
-            <h2>Place an order</h2>
-
-            <p>
-                Choose Basic or Pro through our store.
+            <p class="eyebrow">
+                Independent Game Development
             </p>
 
-            <a class="visit-store"
-                href="https://amblock.mysellauth.com/"
-                target="_blank" rel="noopener">
-                Visit Store
-            </a>
+            <h1>
+                Shift Shaft Studios
+                <span>×</span>
+                TungstenInteractive
+            </h1>
 
-        </div>
+            <h2>Our Games</h2>
 
-    </section>
+            <div class="games">
 
-    <!-- PREVIOUS WORK -->
+                <!-- CLUNKO -->
 
-    <section id="work" class="page">
+                <a class="game"
+                   href="https://www.clunkovr.com/">
 
-        <h1>Previous Work</h1>
+                    <strong>Clunko</strong>
+                    <small>Visit website ↗</small>
 
-        <div id="all-work" class="work-grid"></div>
+                </a>
 
-    </section>
+                <!-- BED BREAK -->
 
-    <!-- PRICING -->
+                <a class="game"
+                   href="https://discord.gg/jUYjhwMdb6">
 
-    <section id="pricing" class="page">
-
-        <h1>Pricing</h1>
-
-        <div id="full-pricing" class="pricing-grid"></div>
-
-        <p class="note">
-            Prices are in USD. Each purchase includes
-            one custom Blender PFP.
-        </p>
-
-        <div class="order-section">
-
-            <a class="visit-store"
-                href="https://amblock.mysellauth.com/"
-                target="_blank" rel="noopener">
-                Visit Store
-            </a>
-
-        </div>
-
-    </section>
-
-    <!-- BASIC VS PRO -->
-
-    <section id="compare" class="page">
-
-        <h1>Basic vs Pro</h1>
-
-        <p>
-            The same characters, two different styles.
-            Compare Basic and Pro before placing your order.
-        </p>
-
-        <div class="comparison-grid">
-
-            <div class="comparison-group">
-
-                <h2>Gilla</h2>
-
-                <div class="comparison-pair"
-                    id="gilla-comparison">
-                </div>
-
-            </div>
-
-            <div class="comparison-group">
-
-                <h2>Animal Company</h2>
-
-                <div class="comparison-pair"
-                    id="animal-comparison">
-                </div>
-
-            </div>
-
-        </div>
-
-        <p class="note">
-            Each purchase includes one custom Blender PFP.
-        </p>
-
-    </section>
-
-</main>
-
-<footer>
-
-    <div class="footer-content">
-
-        © 2026 AMBLOCK. All rights reserved.
-        All artwork and renders belong to their respective owners.
-        Unauthorised use or redistribution of AMBLOCK artwork
-        is prohibited.
-
-    </div>
-
-</footer>
-
-<div id="live-cursors" aria-hidden="true"></div>
-<div id="live-announcement" class="live-sr-only" role="status"></div>
-<form id="live-chat" class="live-chat" hidden>
-    <span class="live-pointer" aria-hidden="true"></span>
-    <label class="live-sr-only" for="live-message">Live cursor message. Press Enter to fade it out or Escape to close.</label>
-    <input id="live-message" type="text" placeholder="Type…" size="5" maxlength="100" autocomplete="off" enterkeyhint="done">
-</form>
-
-<script>
-
-const basicURL =
-    "https://amblock.mysellauth.com/product/basic-blender-pfp";
-
-const proURL =
-    "https://amblock.mysellauth.com/product/pro-blender-pfp";
-
-
-// PREVIOUS WORK IMAGES
-
-const artwork = [
-    {
-        image: "gilla.png",
-        name: "Gilla",
-        type: "Character render"
-    },
-    {
-        image: "bedbreak.png",
-        name: "Bed Break VR",
-        type: "Character render"
-    },
-    {
-        image: "bed.png",
-        name: "Bed Break VR",
-        type: "Object render"
-    },
-    {
-        image: "animal-pro.png",
-        name: "Animal Company",
-        type: "Character render"
-    },
-    {
-        image: "candy-logo.png",
-        name: "Clunko Christmas",
-        type: "Object render"
-    },
-    {
-        image: "wood-logo.png",
-        name: "Clunko Wooden",
-        type: "Object render"
-    }
-];
-
-
-// TAB SWITCHING
-
-function showPage(page) {
-
-    document.querySelectorAll(".page").forEach(section => {
-        section.classList.remove("active");
-    });
-
-    document.getElementById(page).classList.add("active");
-
-    document.querySelectorAll("nav button").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.page === page
-        );
-    });
-
-    document.getElementById("main").classList.toggle(
-        "wide",
-        page === "compare"
-    );
-
-    const titles = {
-        home: "Home",
-        work: "Previous Work",
-        pricing: "Pricing",
-        compare: "Basic vs Pro"
-    };
-
-    document.title = titles[page] + " | AMBLOCK";
-
-    window.scrollTo(0, 0);
-    document.dispatchEvent(new Event("amblock:pagechange"));
-}
-
-
-// WORK CARDS
-
-function workCard(item) {
-
-    return `
-        <article class="work-card" data-live-anchor="work-${item.image}">
-
-            <div class="image-container">
-
-                <img
-                    data-watermark="${item.image}"
-                    alt="${item.name}"
-                >
-
-            </div>
-
-            <div class="work-info">
-
-                <strong>${item.name}</strong>
-
-                <span>${item.type}</span>
-
-            </div>
-
-        </article>
-    `;
-}
-
-
-function comingSoonCard() {
-
-    return `
-        <article class="work-card">
-
-            <div class="image-container coming-soon">
-
-                Coming Soon
-
-            </div>
-
-            <div class="work-info">
-
-                <strong>Coming Soon</strong>
-
-                <span>More work will be added here</span>
-
-            </div>
-
-        </article>
-    `;
-}
-
-
-// HOME PREVIEWS
-
-document.getElementById("home-work").innerHTML =
-    artwork.slice(0, 3).map(workCard).join("");
-
-
-// FULL PREVIOUS WORK PAGE
-
-document.getElementById("all-work").innerHTML =
-    artwork.map(workCard).join("") +
-    Array.from(
-        { length: 6 },
-        comingSoonCard
-    ).join("");
-
-
-// PRICING FEATURES
-
-function features(pro) {
-
-    return `
-        <ul class="features">
-
-            <li>Custom Blender PFP</li>
-
-            <li>Standard lighting</li>
-
-            ${pro ? `
-
-                <li class="gold">
-                    Enhanced background
-                </li>
-
-                <li class="gold">
-                    Additional effects
-                </li>
-
-                <li class="gold">
-                    Glossy &amp; reflective materials
-                </li>
-
-            ` : `
-
-                <li>Simple background</li>
-
-                <li>Minor effects</li>
-
-            `}
-
-        </ul>
-    `;
-}
-
-
-function pricingCard(pro) {
-
-    return `
-        <article class="price-card ${pro ? "pro" : ""}" data-live-anchor="price-${pro ? "pro" : "basic"}">
-
-            <h3>${pro ? "Pro" : "Basic"}</h3>
-
-            <div class="price">
-
-                $${pro ? "10" : "5"}
-
-                <span class="currency">USD</span>
-
-            </div>
-
-            ${features(pro)}
-
-            <a
-                class="order-button"
-                href="${pro ? proURL : basicURL}"
-                target="_blank"
-                rel="noopener"
-            >
-
-                Order ${pro ? "Pro" : "Basic"}
-
-            </a>
-
-        </article>
-    `;
-}
-
-
-document.getElementById("home-pricing").innerHTML =
-    pricingCard(false) + pricingCard(true);
-
-document.getElementById("full-pricing").innerHTML =
-    pricingCard(false) + pricingCard(true);
-
-
-// COMPARISON CARDS
-
-function comparisonCard(pro, image) {
-
-    return `
-        <article data-live-anchor="compare-${image}" class="comparison-card
-            ${pro ? "pro" : ""}">
-
-            <div class="comparison-heading">
-
-                <span>${pro ? "Pro" : "Basic"}</span>
-
-                <span>
-
-                    $${pro ? "10" : "5"}
-
-                    <span class="currency">USD</span>
-
-                </span>
-
-            </div>
-
-            <div class="image-container">
-
-                <img
-                    data-watermark="${image}"
-                    alt="${pro ? "Pro" : "Basic"} example"
-                >
-
-            </div>
-
-            <div class="comparison-body">
-
-                ${features(pro)}
-
-                <a
-                    class="order-button"
-                    href="${pro ? proURL : basicURL}"
-                    target="_blank"
-                    rel="noopener"
-                >
-
-                    Order ${pro ? "Pro" : "Basic"}
+                    <strong>Bed Break</strong>
+                    <small>Coming Soon</small>
 
                 </a>
 
             </div>
 
-        </article>
-    `;
-}
+            <!-- DISCORD BUTTON -->
+
+            <a class="button"
+               href="https://discord.gg/jUYjhwMdb6">
+
+                Join our Discord
+
+            </a>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <a href="https://discord.gg/jUYjhwMdb6">
+                Discord
+            </a>
+
+            <a href="#privacy-policy">
+                Privacy Policy
+            </a>
+
+        </footer>
+
+    </main>
 
 
-document.getElementById("gilla-comparison").innerHTML =
-    comparisonCard(false, "basic.png") +
-    comparisonCard(true, "pro.png");
+    <!-- BED BREAK PRIVACY POLICY -->
+
+    <article class="policy" id="privacy-policy" hidden>
+
+        <a href="#home">← Back to Home</a>
+
+        <h1>Bed Break Privacy Policy</h1>
+
+        <p class="note">
+            Draft — confirm the data practices, service providers,
+            age requirements and contact details below before publishing.
+        </p>
+
+        <p>
+            This notice describes how Shift Shaft Studios and
+            TungstenInteractive may handle personal information
+            in connection with Bed Break and player support.
+        </p>
+
+        <h2>1. Who We Are</h2>
+
+        <p>
+            Bed Break is associated with Shift Shaft Studios and
+            TungstenInteractive. The responsible data controller
+            and its contact details must be confirmed before release.
+        </p>
+
+        <h2>2. Information We Collect</h2>
+
+        <p>
+            Depending on the features enabled in Bed Break,
+            information may include platform account identifiers,
+            multiplayer connection and gameplay data, live voice
+            communications, device security information, technical
+            diagnostics, support messages and player reports.
+        </p>
+
+        <p>
+            Recording or streaming features, if enabled, may
+            capture gameplay, usernames and voices.
+        </p>
+
+        <h2>3. How We Use Information</h2>
+
+        <p>
+            Information may be processed to operate online
+            features, authenticate players, maintain security,
+            investigate misconduct, troubleshoot problems,
+            provide support and meet legal duties.
+        </p>
+
+        <p>
+            Applicable legal grounds may include contractual
+            necessity, legitimate interests, legal obligations
+            and consent where required.
+        </p>
+
+        <h2>4. Third-Party Services</h2>
+
+        <p>
+            Potential providers to verify include:
+        </p>
+
+        <ul>
+            <li>Meta</li>
+            <li>Epic Online Services</li>
+            <li>Unity</li>
+            <li>LIV</li>
+            <li>Google</li>
+        </ul>
+
+        <p>
+            Their involvement depends on the actual integrations
+            used by Bed Break.
+        </p>
+
+        <p>
+            Multiplayer features may expose usernames, gameplay
+            and voice communications to other participants.
+            Information may also be disclosed where required by law.
+        </p>
+
+        <h2>5. Reporting and Moderation</h2>
+
+        <p>
+            If reporting features are available, submitted
+            reports may be reviewed to investigate misconduct
+            and enforce community standards.
+        </p>
+
+        <p>
+            Report information should be kept only as needed
+            for moderation, disputes and legal requirements.
+        </p>
+
+        <h2>6. Data Retention and Security</h2>
+
+        <p>
+            Personal information should be retained only for
+            the purposes for which it is needed.
+        </p>
+
+        <p>
+            Confirm whether voice or gameplay is recorded,
+            how long support and moderation records are stored,
+            and whether providers transfer information internationally.
+        </p>
+
+        <p>
+            Reasonable security measures should protect
+            information, although absolute security cannot
+            be guaranteed.
+        </p>
+
+        <h2>7. Children's Privacy</h2>
+
+        <p>
+            The intended minimum age for Bed Break must be
+            confirmed. Appropriate safeguards and applicable
+            requirements for younger players must be followed.
+        </p>
+
+        <h2>8. Your Rights and Data Deletion</h2>
+
+        <p>
+            Applicable law may give you the right to:
+        </p>
+
+        <ul>
+            <li>Access your personal information.</li>
+            <li>Correct inaccurate information.</li>
+            <li>Request deletion of your personal information.</li>
+            <li>Restrict or object to certain processing.</li>
+            <li>Receive a portable copy of your information.</li>
+            <li>Withdraw consent where applicable.</li>
+        </ul>
+
+        <p>
+            To request deletion, contact the verified privacy
+            email with the subject "Bed Break Data Deletion
+            Request" and enough information to identify
+            your account.
+        </p>
+
+        <p>
+            Identity checks may be required. UK GDPR requests
+            are generally answered within one calendar month,
+            subject to lawful extensions.
+        </p>
+
+        <p>
+            UK users may also contact the
+            <a href="https://ico.org.uk/">
+                Information Commissioner's Office.
+            </a>
+        </p>
+
+        <h2>9. Changes to This Privacy Policy</h2>
+
+        <p>
+            This notice should be updated when the game's
+            features, data handling or legal obligations change.
+        </p>
+
+        <h2>10. Contact Us</h2>
+
+        <p>
+            If you have any questions regarding Bed Break
+            or this privacy policy, please contact us.
+        </p>
+
+        <p>
+            Privacy Email: To be confirmed.
+        </p>
+
+        <p>
+            Discord:
+            <a href="https://discord.gg/jUYjhwMdb6">
+                Bed Break Discord Server
+            </a>
+        </p>
+
+        <p>
+            Please do not post private account information
+            in public Discord channels.
+        </p>
+
+        <p>
+            For Clunko, please refer to its
+            <a href="https://www.clunkovr.com/privacy-policy">
+                separate Privacy Policy.
+            </a>
+        </p>
+
+        <br>
+
+        <a href="#home">← Back to Home</a>
+
+    </article>
 
 
-document.getElementById("animal-comparison").innerHTML =
-    comparisonCard(false, "animal-basic.png") +
-    comparisonCard(true, "animal-pro.png");
+    <!-- JAVASCRIPT -->
 
+    <script>
 
-// REPEATING AMBLOCK WATERMARK
+        function route() {
 
-const watermarkCache = new Map();
+            const privacy =
+                location.hash === "#privacy-policy";
 
+            document.getElementById("home").hidden =
+                privacy;
 
-function createWatermark(source) {
+            document.getElementById("privacy-policy").hidden =
+                !privacy;
 
-    if (watermarkCache.has(source)) {
-        return watermarkCache.get(source);
-    }
+            document.title = privacy
+                ? "Bed Break Privacy Policy"
+                : "Shift Shaft Studios × TungstenInteractive";
 
-    const result = new Promise((resolve, reject) => {
-
-        const original = new Image();
-
-        original.onload = function () {
-
-            const canvas = document.createElement("canvas");
-
-            const ctx = canvas.getContext("2d");
-
-            canvas.width = original.naturalWidth;
-            canvas.height = original.naturalHeight;
-
-            const w = canvas.width;
-            const h = canvas.height;
-
-            ctx.drawImage(original, 0, 0, w, h);
-
-            const fontSize = w * 0.048;
-            const stepX = w * 0.29;
-            const stepY = w * 0.20;
-
-            ctx.save();
-
-            ctx.translate(w / 2, h / 2);
-
-            ctx.rotate(-Math.PI / 4);
-
-            ctx.font =
-                `700 ${fontSize}px Arial, Helvetica, sans-serif`;
-
-            ctx.fillStyle = "rgba(255,255,255,0.28)";
-
-            ctx.textAlign = "center";
-
-            ctx.textBaseline = "middle";
-
-            const distance = Math.hypot(w, h);
-
-            let row = 0;
-
-            for (
-                let y = -distance;
-                y <= distance;
-                y += stepY
-            ) {
-
-                const offset =
-                    row % 2 === 0 ? 0 : stepX / 2;
-
-                for (
-                    let x = -distance;
-                    x <= distance;
-                    x += stepX
-                ) {
-
-                    ctx.fillText(
-                        "AMBLOCK",
-                        x + offset,
-                        y
-                    );
-
-                }
-
-                row++;
-            }
-
-            ctx.restore();
-
-            resolve(canvas.toDataURL("image/png"));
-
-        };
-
-        original.onerror = reject;
-
-        original.src = source;
-
-    });
-
-    watermarkCache.set(source, result);
-
-    return result;
-}
-
-
-document.querySelectorAll("img[data-watermark]")
-    .forEach(async image => {
-
-        try {
-
-            image.src = await createWatermark(
-                image.dataset.watermark
-            );
-
-        } catch (error) {
-
-            const parent = image.parentElement;
-
-            parent.classList.add("coming-soon");
-
-            parent.textContent = "Image unavailable";
+            window.scrollTo(0, 0);
 
         }
 
-    });
+        window.addEventListener("hashchange", route);
 
-</script>
+        route();
+
+    </script>
 
 </body>
 </html>
