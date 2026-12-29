@@ -2,7 +2,7 @@ name: Bed Break backend keep-alive
 
 on:
   schedule:
-    - cron: '3,13,23,33,43,53 * * * *'
+    - cron: '9-59/10 * * * *'
   workflow_dispatch:
 
 permissions: {}
